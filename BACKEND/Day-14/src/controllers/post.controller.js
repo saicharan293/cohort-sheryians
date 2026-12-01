@@ -65,6 +65,41 @@ const createPostController = async(req, res) => {
 
 }
 
+// Fetches all posts created by the authenticated user.
+// Verifies the JWT token and retrieves posts using the user's ID.
+const getPostController = async(req, res) =>{
+    const token = req.cookies.token;
+    if(!token){
+        return res.status(401).json({
+            message : "Token not provided, unauthorized access"
+        });
+    }
+
+    let decoded;
+
+    try {
+        decoded = jwt.verify(token, process.env.JWT_SECRET);
+    } catch (error) {
+        console.error(error);
+        return res.status(401).json({
+            message: "User not authorized, Please Login again"
+        })
+    }
+
+    const posts = await postModel.find({user : decoded.id});
+    if(posts.length == 0){
+        return res.status(200).json({
+            message : "No posts found for this user"
+        });
+    }
+
+    res.status(200).json({
+        message : "Posts fetched successfully",
+        posts
+    })
+}
+
 module.exports = {
-    createPostController
+    createPostController,
+    getPostController
 }
