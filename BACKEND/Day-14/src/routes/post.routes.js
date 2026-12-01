@@ -13,4 +13,10 @@ postRouter.post("/", upload.single("image"), postController.createPostController
 // GET /api/posts [protected]
 postRouter.get("/", postController.getPostController);
 
+// GET /api/posts/details/:postId
+// return details about specific post with the id 
+// and check whether the post belongs to the user that is requesting
+postRouter.get("/details/:postId", postController.getPostById);
+
+
 module.exports = postRouter;
