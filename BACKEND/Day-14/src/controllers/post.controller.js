@@ -11,24 +11,6 @@ const imageKit = new Imagekit({
 
 const createPostController = async(req, res) => {
 
-    const token = req.cookies.token;
-
-    if(!token){
-        return res.status(401).json({
-            message: "Token not provided, unauthorized access"
-        })
-    }
-
-    let decoded;
-
-    try {
-        decoded = jwt.verify(token, process.env.JWT_SECRET);
-    } catch (error) {
-        return res.status(401).json({
-            message: "User not authorized."
-        })
-    }
-
     try {
         if(!req.file){
             return res.status(400).json({
@@ -45,7 +27,7 @@ const createPostController = async(req, res) => {
         const post = await postModel.create({
             caption: req.body.caption,
             imgUrl: file.url,
-            user:decoded.id
+            user:req.user.id
         })
 
         // console.log(file);
@@ -69,25 +51,8 @@ const createPostController = async(req, res) => {
 // Fetches all posts created by the authenticated user.
 // Verifies the JWT token and retrieves posts using the user's ID.
 const getPostController = async(req, res) =>{
-    const token = req.cookies.token;
-    if(!token){
-        return res.status(401).json({
-            message : "Token not provided, unauthorized access"
-        });
-    }
 
-    let decoded;
-
-    try {
-        decoded = jwt.verify(token, process.env.JWT_SECRET);
-    } catch (error) {
-        console.error(error);
-        return res.status(401).json({
-            message: "User not authorized, Please Login again"
-        })
-    }
-
-    const posts = await postModel.find({user : decoded.id});
+    const posts = await postModel.find({user : req.user.id});
     if(posts.length == 0){
         return res.status(404).json({
             message : "No posts found for this user"
@@ -110,23 +75,6 @@ const getPostController = async(req, res) =>{
  * @returns {Promise<import('express').Response>} JSON response with the post data or an error status (401, 403, 404).
  */
 const getPostById = async (req, res) => {
-    const token = req.cookies.token;
-    if(!token){
-        return res.status(401).json({
-            message: "Token not Provided, Unauthorized access"
-        });
-    }
-
-    let decoded;
-
-    try {
-        decoded = jwt.verify(token, process.env.JWT_SECRET);
-    } catch (error) {
-        console.error(error);
-        return res.status(401).json({
-            message : "User not authorized, Try logging again."
-        });
-    }
 
     const { postId } = req.params;
 
@@ -146,7 +94,7 @@ const getPostById = async (req, res) => {
             });
         }
     
-        const isValidUser = post.user.toString() == decoded.id;
+        const isValidUser = post.user.toString() == req.user.id;
         if(!isValidUser){
             return res.status(403).json({
                 message : "Forbidden Content."
