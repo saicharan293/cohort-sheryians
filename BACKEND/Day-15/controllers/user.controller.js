@@ -45,6 +45,29 @@ const followUser = async(req, res) =>{
     })
 }
 
+const unfollowUser = async(req, res) => {
+    const followerUsername = req.user.username;
+    const followingUsername = req.params.followingUsername;
+
+    const isUserFollowing = await followModel.findOne({
+        followerUserName: followerUsername,
+        followingUsername: followingUsername
+    });
+
+    if(!isUserFollowing){
+        return res.status(200).json({
+            message: `You are not following ${followingUsername}`
+        })
+    }
+
+    await followModel.findByIdAndDelete(isUserFollowing._id);
+
+    res.status(200).json({
+        message: `You have unfollowed ${followingUsername}`
+    })
+}
+
 module.exports = {
-    followUser
+    followUser,
+    unfollowUser
 }

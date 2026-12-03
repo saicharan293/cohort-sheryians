@@ -7,4 +7,7 @@ const userRouter = express.Router();
 //POST /api/user/follow/:followingUsername
 userRouter.post("/follow/:followingUsername", userValidationCheck, userController.followUser);
 
+//POST /api/user/unfollow/:followingUsername
+userRouter.post("/unfollow/:followingUsername", userValidationCheck, userController.unfollowUser);
+
 module.exports = userRouter;
