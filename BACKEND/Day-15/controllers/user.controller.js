@@ -49,6 +49,16 @@ const unfollowUser = async(req, res) => {
     const followerUsername = req.user.username;
     const followingUsername = req.params.followingUsername;
 
+    const isFollowingUserExists = await userModel.findOne({
+        username: followingUsername
+    });
+
+    if(!isFollowingUserExists){
+        return res.status(404).json({
+            message: "User does not exists"
+        });
+    }
+    
     const isUserFollowing = await followModel.findOne({
         followerUserName: followerUsername,
         followingUsername: followingUsername
