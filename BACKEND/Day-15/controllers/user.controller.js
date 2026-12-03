@@ -1,4 +1,5 @@
 const followModel = require('../models/follow.model');
+const userModel = require('../models/user.model');
 
 
 const followUser = async(req, res) =>{
@@ -9,6 +10,28 @@ const followUser = async(req, res) =>{
         return res.status(400).json({
             message: "follower and followee cannot be same"
         })
+    }
+
+    const doesfollowingUsernameExists = await userModel.findOne({
+        username: followingUsername
+    })
+
+    if(!doesfollowingUsernameExists){
+        return res.status(404).json({
+            message : "User you are trying to follow does not exists."
+        });
+    }
+
+    const isAlreadyFollowing = await followModel.findOne({
+        followerUserName: username,
+        followingUsername : followingUsername,
+    });
+
+    if(isAlreadyFollowing){
+        return res.status(200).json({
+            message: `You are already following ${followingUsername}`,
+            follow: isAlreadyFollowing
+        });
     }
 
     const followRecord = await followModel.create({
