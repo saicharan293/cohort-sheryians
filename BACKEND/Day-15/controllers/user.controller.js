@@ -6,7 +6,7 @@ const followUser = async(req, res) =>{
     const { followingUsername } = req.params;
 
     if(username === followingUsername){
-        return res.status(403).json({
+        return res.status(400).json({
             message: "follower and followee cannot be same"
         })
     }
@@ -17,8 +17,8 @@ const followUser = async(req, res) =>{
     });
 
     res.status(201).json({
-        message: `You are following ${followingUsername}`,
-        followed : followingUsername
+        message: `You started following ${followingUsername}`,
+        followed : followRecord
     })
 }
 
