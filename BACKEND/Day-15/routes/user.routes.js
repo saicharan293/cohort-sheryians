@@ -10,4 +10,10 @@ userRouter.post("/follow/:followingUsername", userValidationCheck, userControlle
 //POST /api/user/unfollow/:followingUsername
 userRouter.post("/unfollow/:followingUsername", userValidationCheck, userController.unfollowUser);
 
+//POST /api/user/accept/:followingUsername
+userRouter.post("/accept/:followingUsername", userValidationCheck, userController.acceptFollowRequest);
+
+//GET /api/user/allPendingRequests
+userRouter.get("/allPendingRequests", userValidationCheck, userController.allPendingRequests);
+
 module.exports = userRouter;

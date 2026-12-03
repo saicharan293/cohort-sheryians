@@ -77,7 +77,76 @@ const unfollowUser = async(req, res) => {
     })
 }
 
+const acceptFollowRequest = async(req, res) =>{
+    const { followingUsername } = req.params;
+    const username = req.user.username;
+
+    if(followingUsername === username){
+        return res.status(404).json({
+            message : "You can't follow yourself"
+        })
+    }
+
+    const checkFollowerRequestExists = await followModel.findOneAndUpdate(
+        {
+            followingUsername: followingUsername,
+            status: "pending"
+        },
+        {
+            $set: { status: "accepted"}
+        },
+        {
+            runValidators: true
+        }
+    );
+
+    if(!checkFollowerRequestExists){
+        const existingRequest = await followModel.findOne({
+            followerUserName : username,
+            followingUsername : followingUsername
+        })
+        if(existingRequest && existingRequest.status === "accepted"){
+            return res.status(400).json({
+                message: `You already accepted the request from ${followingUsername}`
+            });
+        }
+        return res.status(404).json({
+            message : `No pending follower request found for ${username}`
+        });
+    }
+
+    if(checkFollowerRequestExists.status === "accepted"){
+        return res.statsus(200).json({
+            message : `This follow request already accepted`
+        })
+    }
+
+    res.status(200).json({
+        message: "Follow request accepted"
+    })
+
+}
+
+const allPendingRequests = async(req, res) =>{
+    const requests = await followModel.find({
+        status: "pending"
+    });
+
+    if(!requests){
+        return res.status(404).json({
+            message: "No pending requests found"
+        })
+    };
+
+    res.status(200).json({
+        message : "fetched pending requests successfully",
+        pendingRequests: requests
+    })
+}
+
 module.exports = {
     followUser,
-    unfollowUser
+    unfollowUser,
+    acceptFollowRequest,
+    allPendingRequests
 }
