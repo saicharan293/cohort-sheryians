@@ -1,5 +1,7 @@
 require('dotenv').config();
 const mongoose = require('mongoose');
+const dns = require('dns');
+dns.setServers(['1.1.1.1', '8.8.8.8']);
 
 const connectToDb = async() =>{
     try {
@@ -7,7 +9,7 @@ const connectToDb = async() =>{
         console.log("connected to db");
         
     } catch (error) {
-        console.error("Error connecting to db ", error.message);
+        console.error("Error connecting to db ", error);
     }
 }
 
