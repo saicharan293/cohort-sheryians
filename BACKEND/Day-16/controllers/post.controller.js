@@ -2,6 +2,8 @@ require('dotenv').config();
 const ImageKit = require("@imagekit/nodejs");
 const { toFile } = require("@imagekit/nodejs");
 const postModel = require("../models/post.model");
+const likeModel = require("../models/like.model");
+
 const { default: mongoose } = require("mongoose");
 
 const imageKit = new ImageKit({
@@ -80,8 +82,44 @@ const getPostById = async(req, res) =>{
     })
 }
 
+const likePostByPostId = async(req, res) => {
+    const username = req.user.username;
+    console.log(username)
+    const postId = req.params.postId;
+
+    const post = await postModel.findById(postId);
+
+    if(!post){
+        return res.status(404).json({
+            message: "Post not found"
+        })
+    }
+    
+    const like = await likeModel.findOne({
+        post: postId,
+        username: username
+    });
+
+    if(like){
+        return res.status(200).json({
+            message: `${username} already liked the post`
+        })
+    }
+
+    const newLike = await likeModel.create({
+        post: postId,
+        username: username
+    });
+
+    res.status(201).json({
+        message: `${username} liked the post`,
+        newLike
+    })
+}
+
 module.exports = {
     createPost,
     getAllPosts,
-    getPostById
+    getPostById,
+    likePostByPostId
 }
