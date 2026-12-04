@@ -26,7 +26,7 @@ const createPost = async(req, res) =>{
 
         const post = await postModel.create({
             caption: req.body.caption,
-            imgUrl: file.ur,
+            imgUrl: file.url,
             user: req.user.id
         })
 
