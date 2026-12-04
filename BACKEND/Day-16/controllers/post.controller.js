@@ -1,10 +1,13 @@
+require('dotenv').config();
 const ImageKit = require("@imagekit/nodejs");
 const { toFile } = require("@imagekit/nodejs");
 const postModel = require("../models/post.model");
+const { default: mongoose } = require("mongoose");
 
 const imageKit = new ImageKit({
     privateKey : process.env.IMAGEKIT_PRIVATE_KEY
 })
+
 const createPost = async(req, res) => {
     try {
         if(!req.file){
@@ -12,12 +15,12 @@ const createPost = async(req, res) => {
                 message: "File is required"
             })
         }
-        const fileUploaded = imageKit.files.upload({
+        const fileUploaded = await imageKit.files.upload({
             file: await toFile(Buffer.from(req.file.buffer), 'file'),
             fileName: "test",
             folder: "cohort-sheryians-insta-clone"
         });
-
+        
         const post = await postModel.create({
             caption: req.body.caption,
             imgUrl: fileUploaded.url,

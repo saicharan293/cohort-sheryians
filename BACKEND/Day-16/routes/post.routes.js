@@ -1,7 +1,7 @@
 const express = require('express');
 const multer = require('multer');
 const userVerification = require('../middleware/auth.middleware');
-const { createPost, getAllPosts, getPostById } = require('../controllers/post.controller');
+const { getAllPosts, getPostById, createPost } = require('../controllers/post.controller');
 const upload = multer({ storage: multer.memoryStorage()})
 const postRouter = express.Router();
 
@@ -9,9 +9,9 @@ const postRouter = express.Router();
 postRouter.post("/", upload.single('image'), userVerification, createPost);
 
 // GET /api/posts/allposts [PROTECTED] - GET ALL POSTS OF USER
-postRouter.get("/allposts", userVerification, getAllPosts);
+postRouter.get("/", userVerification, getAllPosts);
 
-// GET /api/posts/:postId [PROTECTED] - GET POST BY ID
-postRouter.get("/:postID", userVerification, getPostById);
+// GET /api/posts/details/:postId [PROTECTED] - GET POST BY ID
+postRouter.get("/details/:postId", userVerification, getPostById);
 
-
+module.exports = postRouter;

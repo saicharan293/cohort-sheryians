@@ -1,7 +1,7 @@
 const express = require('express');
 const cookieParser = require('cookie-parser');
 const authRoute = require('../routes/user.routes');
-const postRouter = require('../../Day-15/routes/post.routes');
+const postRouter = require('../routes/post.routes');
 
 const app = express();
 
