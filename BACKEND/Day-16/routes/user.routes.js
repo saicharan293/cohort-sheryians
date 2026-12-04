@@ -1,13 +1,16 @@
 
-const express = require('express');
-const { registerUser, loginUser } = require('../controllers/auth.controller');
+const express = require("express");
+const userVerification = require("../middleware/auth.middleware");
+const { followUser, getAllUsers, unfollowUser } = require("../controllers/user.controller");
 
-const authRoute = express.Router();
+const userRouter = express.Router();
 
-// POST /api/auth/register
-authRoute.post("/register", registerUser);
+userRouter.get("/", getAllUsers);
 
-// POST /api/auth/login
-authRoute.post("/login", loginUser);
+//POST /api/users/follow/:toWhoId [PROTECTED]
+userRouter.post("/follow/:toWhoId", userVerification, followUser);
 
-module.exports = authRoute;
+//POST /api/users/unfollow/:toWhoId [PROTECTED]
+userRouter.post("/unfollow/:toWhoId", userVerification, unfollowUser);
+
+module.exports = userRouter;

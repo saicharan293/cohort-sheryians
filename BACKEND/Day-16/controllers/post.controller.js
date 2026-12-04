@@ -84,7 +84,6 @@ const getPostById = async(req, res) =>{
 
 const likePostByPostId = async(req, res) => {
     const username = req.user.username;
-    console.log(username)
     const postId = req.params.postId;
 
     const post = await postModel.findById(postId);
