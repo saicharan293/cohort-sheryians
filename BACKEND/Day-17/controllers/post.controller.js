@@ -2,6 +2,7 @@ require('dotenv').config();
 const postModel = require("../models/post.model");
 const ImageKit = require('@imagekit/nodejs');
 const { toFile } = require("@imagekit/nodejs");
+const likeModel = require('../models/like.model');
 
 const imageKit = new ImageKit({
     privateKey: process.env.IMAGEKIT_PRIVATE_KEY
@@ -47,7 +48,37 @@ const getAllPosts = async(req, res) => {
         allposts: allPosts
     })
 }
+
+const likePost = async(req, res) => {
+    const userId = req.user.id;
+    const { postId } = req.params;
+
+    const post = await postModel.findById(postId);
+
+    if(!post){
+        return res.status(404).json({
+            message: "Post not found"
+        });
+    }
+
+    const like = await likeModel.findOne({
+        user: userId,
+        post: postId
+    });
+
+    if(like){
+        return res.status(200).json({
+            message: "You already like the post"
+        })
+    }
+
+    res.status(201).json({
+        message: "You liked the post"
+    });
+}
+
 module.exports = {
     createPost,
+    likePost,
     getAllPosts
 }
