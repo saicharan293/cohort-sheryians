@@ -1,0 +1,41 @@
+main{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.form-container{
+    height: fit-content;
+    min-width: 400px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    form{
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+
+        input, button{
+            border: none;
+            outline: none;
+            padding-inline: 1.5rem;
+            padding-block: 1rem;
+            border-radius: 1rem;
+        }
+        
+        button{
+            background-color: rgb(224, 28, 28);
+            color: whitesmoke;
+            cursor: pointer;
+        }
+    }
+
+    .toggleAuthForm{
+        color: red;
+        text-decoration: none;
+    }
+}
