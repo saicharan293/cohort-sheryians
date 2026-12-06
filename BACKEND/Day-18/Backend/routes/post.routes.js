@@ -1,12 +1,16 @@
 const express = require('express');
 const postRouter = express.Router();
 
-const multer = require('multer');
 const userVerification = require('../middleware/auth.middleware');
-const { createPost } = require('../controllers/post.controller');
+const { createPost, getAllPosts } = require('../controllers/post.controller');
+
+const multer = require('multer');
 const upload = multer({ storage: multer.memoryStorage()})
 
-// POST /api/posts/create
-postRouter.post("/create", upload.single('image'), userVerification, createPost);;
+// POST /api/posts
+postRouter.post("/", upload.single('image'), userVerification, createPost);
+
+// GET /api/posts
+postRouter.get("/", getAllPosts)
 
 module.exports = postRouter;

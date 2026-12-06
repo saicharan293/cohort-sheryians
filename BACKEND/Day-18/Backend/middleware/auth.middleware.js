@@ -1,11 +1,11 @@
 
 const jwt = require('jsonwebtoken');
 
-const userVerification = async() =>{
+const userVerification = async(req, res, next) =>{
     const token = req.cookies?.token;
 
     if(!token){
-        return res.json(401).json({
+        return res.stast(401).json({
             message: "Token not provided, Unauthorized login."
         })
     }

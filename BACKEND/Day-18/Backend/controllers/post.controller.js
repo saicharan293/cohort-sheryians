@@ -1,3 +1,4 @@
+require('dotenv').config();
 const ImageKit = require('@imagekit/nodejs');
 const { toFile } = require('@imagekit/nodejs');
 const postModel = require('../models/post.model');
@@ -19,7 +20,7 @@ const createPost = async(req, res) => {
         }
 
         const file = await imageKit.files.upload({
-            file: await toFile(Buffer.from(req.file.Buffer), 'file'),
+            file: await toFile(Buffer.from(req.file.buffer), 'file'),
             fileName : 'test',
             folder: "cohort-sheryians-insta-clone"
         });
@@ -42,6 +43,16 @@ const createPost = async(req, res) => {
     }
 }
 
+const getAllPosts = async(req, res) => {
+    const allPosts = await postModel.find();
+
+    res.status(200).json({
+        message : "Fetched all posts successfully",
+        allPosts: allPosts
+    })
+}
+
 module.exports = {
-    createPost
+    createPost,
+    getAllPosts
 }
