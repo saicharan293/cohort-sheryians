@@ -32,6 +32,25 @@ main{
             color: whitesmoke;
             cursor: pointer;
         }
+
+        .password-field{
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-field input{
+            width: 100%;
+            padding-right: 40px;
+        }
+
+        .password-field span{
+            position: absolute;
+            right: 10px;
+            cursor: pointer;
+            color: black;
+            display: flex;
+        }
     }
 
     .toggleAuthForm{
