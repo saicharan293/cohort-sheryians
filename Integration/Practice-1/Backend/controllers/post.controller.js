@@ -39,6 +39,22 @@ const createPost = async(req, res) => {
     })
 }
 
+const getAllPosts = async(req, res) => {
+    const allPosts = await postModel.find();
+
+    if(allPosts.length == 0){
+        return res.status(400).json({
+            data: "No posts found."
+        })
+    }
+
+    res.status(200).json({
+        message: "Posts fetched sucessfully",
+        data: allPosts
+    })
+}
+
 module.exports = {
-    createPost
+    createPost,
+    getAllPosts
 }
