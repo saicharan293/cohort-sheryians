@@ -5,6 +5,7 @@ const api = axios.create({
     withCredentials: true
 })
 
+// API LAYER
 export const register = async(username, email, password) => {
     try {
         const response = await api.post("/register",{
@@ -17,12 +18,22 @@ export const register = async(username, email, password) => {
     }
 }
 
-export const login = async(email, password) => {
+export const login = async(username, password) => {
     try {
         const response = await api.post("/login",{
-            email,
+            username,
             password
         })
+
+        return response.data;
+    } catch (error) {
+        throw error;
+    }
+}
+
+export const getMe = async() =>{
+    try {
+        const response = await api.get("/get-me");
 
         return response.data;
     } catch (error) {

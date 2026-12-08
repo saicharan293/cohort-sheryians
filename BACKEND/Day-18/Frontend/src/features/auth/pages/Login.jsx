@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
 import '../css/form.scss';
-import { Link } from 'react-router';
-import axios from 'axios';
+import { Link, useNavigate } from 'react-router';
 import { Eye, EyeOff } from 'lucide-react'
+import { useAuth } from '../hooks/useAuth';
 
 
 const Login = () => {
@@ -11,10 +11,23 @@ const Login = () => {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
+  const { handleLogin,loading } = useAuth();
+  const navigate = useNavigate();
+
+  if(loading){
+    return(
+      <h2>Loading...</h2>
+    )
+  }
+
   const handleSubmit = async(e) =>{
     e.preventDefault();
 
-    
+    handleLogin(username, password)
+    .then(res => {
+      console.log(res)
+      navigate('/')
+    });
   }
 
   return (
