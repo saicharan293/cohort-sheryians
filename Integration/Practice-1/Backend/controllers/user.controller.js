@@ -44,8 +44,46 @@ const followUser = async(req, res) => {
     });
 }
 
+const unfollowUser = async(req, res) => {
+    try {
+        
+        const { toWhoId } = req.params;
+        const userId = req.user.id;
+    
+        const user = await userModel.findById(userId);
+    
+        if(!user){
+            return res.status(404).json({
+                message: "User not found."
+            })
+        }
+    
+        const request = await followModel.findOneAndDelete(
+            {
+                followerId: userId,
+                toWhoId
+            }
+        );
+    
+        if(!request){
+            return res.status(400).json({
+                message: "You are not following this user."
+            })
+        }
+    
+        res.status(200).json({
+            message: "You unfollowed the user succesfully."
+        })
+    } catch (error) {
+        res.status(500).json({
+            message: "Internal Server Error.",
+            error: error.message
+        })
+    }
+}
 
 module.exports = {
     followUser,
-    getAllUsers
+    getAllUsers,
+    unfollowUser
 }
