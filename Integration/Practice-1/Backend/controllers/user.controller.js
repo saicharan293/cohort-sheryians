@@ -14,6 +14,12 @@ const followUser = async(req, res) => {
     const { toWhoId } = req.params;
     const userId = req.user.id;
 
+    if(toWhoId === userId){
+        return res.status(400).json({
+            message: "Follower and followee cannot be same."
+        })
+    }
+
     const user = await userModel.findById(userId);
 
     if(!user){
@@ -82,8 +88,64 @@ const unfollowUser = async(req, res) => {
     }
 }
 
+const acceptRequest = async(req, res) => {
+    const { followerId } = req.params;
+    const toWhoId = req.user.id;
+
+    if(followerId === toWhoId){
+        return res.status(400).json({
+            message: "Follower and followee can't be the same user."
+        })
+    }
+    const user = await userModel.findById(followerId);
+
+    if(!user){
+        return res.status(404).json({
+            message: "User not found"
+        })
+    }
+
+    const record = await followModel.findOneAndUpdate(
+        {
+            followerId: followerId,
+            toWhoId,
+            status: "pending"
+        }
+        ,{
+            $set: { status: "accept"}
+        }
+        ,{
+            returnDocument: 'after'
+        }
+    );
+
+    if(!record){
+        const existing = await followModel.findOne(
+            {
+                followerId: followerId,
+                toWhoId,
+            }
+        );
+
+        if(existing?.status === "accept"){
+            return res.status(200).json({
+                message: "You already accepted the request"
+            })
+        }
+
+        return res.status(400).json({
+            message: "There is no pending request from the user"
+        });
+    }
+
+    res.status(200).json({
+        message: "You accepted the pending request from the user."
+    })
+}
+
 module.exports = {
     followUser,
     getAllUsers,
-    unfollowUser
+    unfollowUser,
+    acceptRequest
 }

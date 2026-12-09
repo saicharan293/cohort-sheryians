@@ -11,6 +11,15 @@ const followSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: "users",
         require: [true, "To who is required"]
+    },
+
+    status: {
+        type: String,
+        default: "pending",
+        enum: {
+            values : ["accept", "reject", "pending"],
+            message: "Status can only be accept, pending or reject"
+        }
     }
 },{
     timestamps: true
