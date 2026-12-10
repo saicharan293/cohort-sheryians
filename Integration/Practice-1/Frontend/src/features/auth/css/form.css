@@ -1,0 +1,42 @@
+main {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.form-container {
+  height: -moz-fit-content;
+  height: fit-content;
+  min-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.form-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.form-container form input, .form-container form button {
+  border: none;
+  outline: none;
+  padding-inline: 1.5rem;
+  padding-block: 1rem;
+  border-radius: 1rem;
+}
+.form-container form button {
+  background-color: rgb(224, 28, 28);
+  color: whitesmoke;
+  cursor: pointer;
+}
+.form-container form .password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.form-container form .password-field input {
+  width: 100%;
+  padding-right: 40px;
+}/*# sourceMappingURL=form.css.map */
