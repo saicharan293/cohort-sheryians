@@ -14,7 +14,8 @@ const userSchema = new mongoose.Schema({
     password: {
         type: String,
         require: [true, "Password is required"]
-    }
+    },
+    bio: String,
 });
 
 module.exports = mongoose.model("users", userSchema);
