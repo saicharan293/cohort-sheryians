@@ -1,5 +1,5 @@
 import { createContext, useState } from "react";
-import { login, register } from "./services/auth.api";
+import { login, register } from "./auth/services/auth.api";
 
 export const AuthContext = createContext();
 
@@ -12,9 +12,11 @@ export function AuthProvider ({children}){
         try {
             const response = await login(username, password);
             setuser(response.user);
+            return response;
         } 
         catch (error) {
             console.error(error);
+            throw error;
         }
         finally{
             setLoading(false);
@@ -26,8 +28,10 @@ export function AuthProvider ({children}){
         try {
             const response = await register(username, email, password);
             setuser(response.user);
+            return response;
         } catch (error) {
             console.error(error);
+            throw error;
         }
         finally{
             setLoading(false);

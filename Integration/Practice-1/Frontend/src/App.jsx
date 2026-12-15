@@ -1,9 +1,13 @@
 import React from 'react'
 import AppRoutes from './AppRoutes'
 import './style.scss'
+import { AuthProvider } from './features/auth.context'
+
 const App = () => {
   return (
-    <AppRoutes />
+    <AuthProvider>
+      <AppRoutes />
+    </AuthProvider>
   )
 }
 
