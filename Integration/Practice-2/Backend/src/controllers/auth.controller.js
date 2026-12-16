@@ -1,6 +1,7 @@
 
 const userModel = require('../models/user.model');
 const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
 
 const register = async(req, res) => {
     const { username, email, password } = req.body;
@@ -33,6 +34,36 @@ const register = async(req, res) => {
     });
 }
 
+const login = async(req, res) => {
+    const { username, password } = req.body;
+    const user = await userModel.findOne({ username });
+    if(!user){
+        return res.status(404).json({
+            message: "User not found."
+        });
+    }
+
+    const passwordMatch = await bcrypt.compare(password, user.password);
+    if(!passwordMatch){
+        return res.status(404).json({
+            message : "Invalid Credentials"
+        });
+    }
+
+    const token = jwt.sign({id: user._id, username: user.username}, process.env.JWT_SECRET, { expiresIn: '1h'});
+
+    res.cookie('token', token);
+
+    res.status(200).json({
+        message: "User logged in successfully.",
+        data: {
+            username: user.username,
+            email: user.email
+        }
+    })
+}
+
 module.exports = {
-    register
+    register,
+    login
 }
