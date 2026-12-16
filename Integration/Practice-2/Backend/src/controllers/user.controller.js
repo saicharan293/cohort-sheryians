@@ -74,6 +74,67 @@ const unfollowUser = async(req, res) => {
     })
 }
 
+const acceptRequest = async(req, res) => {
+    const userId = req.user.id;
+    const followerId = req.params.followerId;
+
+    const user = await userModel.findById(userId);
+    if(!user) return res.status(404).json({ message: "User not found." });
+
+    const follower = await userModel.findById(followerId);
+    if(!follower) return res.status(404).json({ message: "User not found." });
+
+    const request = await followModel.findOneAndUpdate(
+        {
+            followerId: followerId,
+            toWhoId: userId,
+            status: "pending"
+        },
+        {
+            $set:{
+                status: "accept"
+            }
+        },
+        {
+            returnDocument: 'after'
+        }
+    );
+
+    if(!request){
+        const existing = await followModel.findOne({
+            followerId: followerId,
+            toWhoId: userId,
+        });
+
+        if(existing.status === "accept"){
+            return res.status(400).json({
+                message: "You already accepted the requested."
+            })
+        }
+
+        return res.status(400).json({
+            message: "There is no pending request from the user."
+        })
+    }
+
+    res.status(200).json({
+        message: "You accepted the follow request."
+    })
+}
+
+const getAllPendingRequests = async(req, res) => {
+    const allPending = await followModel.find({
+        status: "pending"
+    });
+
+    if(allPending.length === 0) return res.status(404).json({ message: "There are no pending requests." });
+
+    res.status(200).json({
+        message: "Fetched all pending requests.",
+        data: allPending
+    })
+}
+
 const getAllUsers = async(req, res) => {
     const allUsers = await userModel.find();
 
@@ -89,5 +150,7 @@ const getAllUsers = async(req, res) => {
 module.exports = {
     followUser,
     getAllUsers,
-    unfollowUser
+    unfollowUser,
+    acceptRequest,
+    getAllPendingRequests
 }
