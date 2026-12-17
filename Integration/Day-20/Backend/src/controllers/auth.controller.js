@@ -63,7 +63,23 @@ const login = async(req, res) => {
     })
 }
 
+const getMe = async(req, res) => {
+    const userId = req.user.id;
+    const user = await userModel.findById(userId);
+
+    if(!user) return res.status(404).json("User not found");
+    
+    res.status(200).json({
+        message: "User fetched successfully",
+        data: {
+            username: user.username,
+            email: user.email
+        }
+    })
+}
+
 module.exports = {
     register,
-    login
+    login,
+    getMe
 }
