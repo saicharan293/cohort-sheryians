@@ -1,5 +1,7 @@
 import React, { useState } from 'react'
 import { Eye, EyeOff } from 'lucide-react';
+import { Link, useNavigate } from 'react-router';
+import { useAuth } from '../hooks/useAuth';
 
 const Register = () => {
   const [username, setUsername] = useState("");
@@ -7,12 +9,29 @@ const Register = () => {
   const [email, setEmail] = useState("");
 
   const [showPassword, setShowPassword] = useState(false);
+  const { loading, handleRegister }= useAuth();
 
+  const navigate = useNavigate();
+
+  if(loading) return(<h2>Loading...</h2>);
+
+  const registerHandle = async(e) => {
+    e.preventDefault();
+
+    try {
+      const res = await handleRegister(username, email, password);
+      console.log(res);
+      navigate('/login');
+    } catch (error) {
+      console.error("Registration Failed: ", error);
+    }
+  }
+  
   return (
     <main>
         <div className="form-container">
           <h1>Register</h1>
-          <form>
+          <form onSubmit={registerHandle}>
             <input 
               type="text" 
               name="email" 
@@ -42,6 +61,7 @@ const Register = () => {
             </div>
             <button type='submit'>Submit</button>
           </form>
+          <p>Already have an account? <Link to={'/login'} className='toggleAuthForm'>Login</Link></p>
         </div>
     </main>
   )

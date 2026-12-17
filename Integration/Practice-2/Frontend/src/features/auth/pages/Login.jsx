@@ -1,19 +1,40 @@
 import React, { useState } from 'react'
 import '../css/form.scss'
 import { Eye, EyeOff } from 'lucide-react'
-import { Link } from 'react-router'
-
+import { Link, useNavigate } from 'react-router'
+import { useAuth } from '../hooks/useAuth';
 
 const Login = () => {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
+    const navigate = useNavigate();
+
+    const {loading, handleLogin} = useAuth();
+
+    if(loading){
+        return (
+            <h2>Loading...</h2>
+        )
+    }
+
+    const loginHandler = async(e) => {
+        e.preventDefault();
+
+        try {
+            const res = await handleLogin(username, password);
+            console.log(res);
+            navigate('/')
+        } catch (error) {
+            console.error("Login failed: ", error);
+        }
+    }
 
   return (
     <main>
         <div className="form-container">
             <h1>Login</h1>
-            <form>
+            <form onSubmit={loginHandler}>
                 <input 
                     type="text" 
                     name="username" 
@@ -35,7 +56,7 @@ const Login = () => {
                     </span>
                 </div>
                 
-                <button>Submit</button>
+                <button type='submit'>Submit</button>
             </form>
 
             <p>Not have an account?  <Link to={'/register'} className='toggleAuthForm'> Register </Link> </p>
