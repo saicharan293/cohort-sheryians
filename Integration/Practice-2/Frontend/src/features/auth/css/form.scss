@@ -43,5 +43,18 @@ main{
             width: 100%;
             padding-right: 40px;
         }
+
+        .password-field span{
+            position: absolute;
+            right: 10px;
+            cursor: pointer;
+            color: black;
+            display: flex;
+        }
+    }
+
+    .toggleAuthForm{
+        color: red;
+        text-decoration: none;
     }
 }

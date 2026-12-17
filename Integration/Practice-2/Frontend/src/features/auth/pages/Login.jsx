@@ -1,8 +1,13 @@
 import React, { useState } from 'react'
 import '../css/form.scss'
+import { Eye, EyeOff } from 'lucide-react'
+import { Link } from 'react-router'
+
+
 const Login = () => {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
 
   return (
     <main>
@@ -18,20 +23,22 @@ const Login = () => {
                     />
                 
                 <div className="password-field">
-
                     <input 
-                        type="text" 
+                        type={showPassword ? "text" : "password"} 
                         name='password'
                         value={password}
                         onChange={e => setPassword(e.target.value)}
                         placeholder='Enter your password'
-                        />
-
-                    <span></span>
+                    />
+                    <span onClick={() => setShowPassword(!showPassword)}>
+                        {showPassword ? <EyeOff /> : <Eye />}
+                    </span>
                 </div>
                 
                 <button>Submit</button>
             </form>
+
+            <p>Not have an account?  <Link to={'/register'} className='toggleAuthForm'> Register </Link> </p>
         </div>
     </main>
   )

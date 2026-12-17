@@ -39,4 +39,15 @@ main {
 .form-container form .password-field input {
   width: 100%;
   padding-right: 40px;
+}
+.form-container form .password-field span {
+  position: absolute;
+  right: 10px;
+  cursor: pointer;
+  color: black;
+  display: flex;
+}
+.form-container .toggleAuthForm {
+  color: red;
+  text-decoration: none;
 }/*# sourceMappingURL=form.css.map */
