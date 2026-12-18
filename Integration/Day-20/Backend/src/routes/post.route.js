@@ -15,4 +15,12 @@ postRouter.get("/", getAllPosts);
 // POST /api/posts/like/:postId
 postRouter.post("/like/:postId", userVerification, likePost);
 
+
+/**
+ * @route GET /api/posts/feed
+ * @description get all the posts created in the DB
+ * @access private
+ */
+postRouter.get("/feed", getAllPosts);
+
 module.exports = postRouter;

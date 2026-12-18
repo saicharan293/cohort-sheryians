@@ -36,7 +36,7 @@ const register = async(req, res) => {
 
 const login = async(req, res) => {
     const { username, password } = req.body;
-    const user = await userModel.findOne({ username });
+    const user = await userModel.findOne({ username }).select("+password");
     if(!user){
         return res.status(404).json({
             message: "User not found."

@@ -49,7 +49,7 @@ const createPost = async(req, res) => {
 }
 
 const getAllPosts = async(req, res) => {
-    const allPosts = await postModel.find();
+    const allPosts = await postModel.find().populate("user");
 
     if(allPosts.length == 0){
         return res.status(404).json({

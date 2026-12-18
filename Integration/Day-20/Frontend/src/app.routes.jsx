@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router'
 import Login from './features/auth/pages/Login'
 import Register from './features/auth/pages/Register'
+import Feed from './features/posts/pages/Feed'
 
 export const router = createBrowserRouter([
     
@@ -13,7 +14,7 @@ export const router = createBrowserRouter([
         element: <Register />
     },
     {
-        path: '/',
-        element: <h2>Welcome to 4 layer architecture of REACT</h2>
+        path: '/feed',
+        element: <Feed />
     },
 ])
