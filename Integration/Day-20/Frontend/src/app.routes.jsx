@@ -3,10 +3,7 @@ import Login from './features/auth/pages/Login'
 import Register from './features/auth/pages/Register'
 
 export const router = createBrowserRouter([
-    {
-        path: '/',
-        element: <h2>Welcome to routes</h2>
-    },
+    
     {
         path: '/login',
         element: <Login />
@@ -14,5 +11,9 @@ export const router = createBrowserRouter([
     {
         path: '/register',
         element: <Register />
-    }
+    },
+    {
+        path: '/',
+        element: <h2>Welcome to 4 layer architecture of REACT</h2>
+    },
 ])
