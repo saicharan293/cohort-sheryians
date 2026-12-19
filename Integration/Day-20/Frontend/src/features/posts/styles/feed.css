@@ -10,10 +10,13 @@
 }
 .feed .posts {
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
 }
 .feed .post {
   width: 100%;
-  background-color: burlywood;
+  background-color: #312626;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
