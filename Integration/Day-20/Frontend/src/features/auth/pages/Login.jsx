@@ -25,7 +25,7 @@ const Login = () => {
 
     await handleLogin(username, password);
     console.log("user logged in");
-    navigate('/');
+    navigate('/feed');
   }
   
   return (
