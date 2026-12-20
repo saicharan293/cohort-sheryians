@@ -48,9 +48,32 @@ const createPost = async(req, res) => {
 
 }
 
-const getAllPosts = async(req, res) => {
-    const allPosts = await postModel.find().populate("user");
+const getFeed = async(req, res) => {
+    const user = req.user;
+    const allPosts = await Promise.all((await postModel.find().populate("user").lean())
+        .map(async(post) => {
+            const isLiked = await likeModel.findOne({
+                user: user.id,
+                post: post._id
+            })
+            post.isLiked = Boolean (isLiked);
+            return post;
+        }));
 
+    if(allPosts.length == 0){
+        return res.status(404).json({
+            message : "No posts found."
+        })
+    }
+
+    res.status(200).json({
+        message: "Fetched all posts.",
+        data: allPosts
+    })
+}
+
+const getAllPosts = async(req, res) => {
+    const allPosts = await postModel.find();
     if(allPosts.length == 0){
         return res.status(404).json({
             message : "No posts found."
@@ -99,5 +122,6 @@ const likePost = async(req, res) => {
 module.exports = {
     createPost,
     getAllPosts,
+    getFeed,
     likePost
 }

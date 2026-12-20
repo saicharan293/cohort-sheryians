@@ -1,7 +1,7 @@
 const express = require('express');
 const userVerification = require('../middleware/auth.middleware');
 const multer = require('multer');
-const { createPost, getAllPosts, likePost } = require('../controllers/post.controller');
+const { createPost, getAllPosts, likePost, getFeed } = require('../controllers/post.controller');
 const upload = multer({storage: multer.memoryStorage()});
 
 const postRouter = express.Router();
@@ -21,6 +21,6 @@ postRouter.post("/like/:postId", userVerification, likePost);
  * @description get all the posts created in the DB
  * @access private
  */
-postRouter.get("/feed", getAllPosts);
+postRouter.get("/feed", userVerification, getFeed);
 
 module.exports = postRouter;
