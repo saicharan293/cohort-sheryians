@@ -1,3 +1,4 @@
+const followModel = require("../models/follow.model");
 const userModel = require("../models/user.model");
 
 
@@ -12,6 +13,62 @@ const getAllUsers = async(req, res) => {
     })
 }
 
+const followUser = async(req, res) => {
+    const userId = req.user.id;
+    const toWhoId = req.params.toWhoId;
+
+    const user = await userModel.findById(userId);
+
+    if(!user) return res.status(404).json({ message: "User not found." });
+
+    const toWho = await userModel.findById(toWhoId);
+
+    if(!toWho) return res.status(404).json({ message: "Followee not found." });
+
+    const followerExists = await followModel.findOne({
+        follower: userId,
+        toWho: toWhoId
+    });
+
+    if(followerExists) return res.status(200).json({ message: "You are already following the user." });
+
+    const newFollower = await followModel.create({ follower: userId, toWho: toWhoId });
+
+    res.status(201).json({ 
+        message : "You started following the user.",
+        data : newFollower
+    });
+}
+
+const unfollowUser = async(req, res) => {
+    const userId = req.user.id;
+    const user = await userModel.findById(userId);
+
+    if(!user) return res.status(404).json({ message: "User not found." });
+
+    const toWhoId = req.params.toWhoId;
+
+    const toWhoUser = await userModel.findById(toWhoId);
+
+    if(!toWhoUser) return res.status(404).json({ message: "Followee not found." });
+
+    const followerExists = await followModel.findOne({
+        follower: userId,
+        toWho: toWhoId
+    });
+
+    if(!followerExists) return res.status(404).json({
+        message: "You aren't following the user."
+    });
+
+    await followModel.deleteOne({ follower: userId, toWho: toWhoId });
+    res.status(200).json({
+        message: "You unfollowed the user."
+    })
+}
+
 module.exports = {
-    getAllUsers
+    getAllUsers,
+    followUser,
+    unfollowUser
 }

@@ -47,7 +47,12 @@ const loginUser = async(req, res) => {
     res.cookie("token", token);
 
     res.status(200).json({
-        message: "User login successful."
+        message : "User login successful.",
+        data : {
+            id: user._id,
+            username: user.username,
+            email: user.email
+        }
     });
 }
 

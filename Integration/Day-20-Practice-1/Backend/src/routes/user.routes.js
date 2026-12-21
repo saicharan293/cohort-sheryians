@@ -1,9 +1,16 @@
 const express = require('express');
-const { getAllUsers } = require('../controllers/user.controller');
+const { getAllUsers, followUser, unfollowUser } = require('../controllers/user.controller');
+const userVerification = require('../middleware/auth.middleware');
 
 const userRouter = express.Router();
 
 // GET /api/users
 userRouter.get("/", getAllUsers);
+
+// POST /api/users/follow/:toWhoId
+userRouter.post("/follow/:toWhoId", userVerification, followUser);
+
+// POST /api/users/unfollow/:toWhoId
+userRouter.post("/unfollow/:toWhoId", userVerification, unfollowUser);
 
 module.exports = userRouter;
