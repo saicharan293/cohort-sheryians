@@ -5,7 +5,7 @@ import { usePost } from '../hooks/usePost'
 
 const Feed = () => {
 
-    const { handleFeed, loading, feed } = usePost();
+    const { handleFeed, loading, feed, handleLike } = usePost();
 
     useEffect(()=>{
         handleFeed();
@@ -25,7 +25,7 @@ const Feed = () => {
         <main>
             <div className="post-container">
                 {feed?.map((post, idx) => (
-                    <Post key={idx} user={post.user} post={post}/>
+                    <Post key={idx} user={post.user} post={post} handleLike={handleLike}/>
                 ))}
             </div>
         </main>

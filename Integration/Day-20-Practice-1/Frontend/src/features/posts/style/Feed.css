@@ -27,6 +27,9 @@
 .post-container .post .post-image img {
   width: 100%;
 }
+.post-container .post .icons .left svg {
+  height: 25px;
+}
 .post-container .post .user {
   display: flex;
   align-items: center;

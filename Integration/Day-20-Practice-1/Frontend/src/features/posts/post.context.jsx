@@ -5,11 +5,12 @@ export const PostContext = createContext();
 export const PostContextProvider = ({children}) => {
     const [post, setPost] = useState(null);
     const [feed, setFeed] = useState(null);
-
+    
     const [loading, setLoading] = useState(false);
-
+    const [refresh, setRefresh] = useState(false);
+    
     return(
-        <PostContext.Provider value={{ post, setPost, feed, setFeed, loading, setLoading }}>
+        <PostContext.Provider value={{ post, setPost, feed, setFeed, loading, setLoading, refresh, setRefresh }}>
             {children}
         </PostContext.Provider>
     )

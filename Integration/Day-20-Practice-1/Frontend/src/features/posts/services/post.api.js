@@ -15,3 +15,13 @@ export const getFeedApi = async() => {
         throw error;
     }
 }
+
+export const likeApi = async(postId) => {
+    try{
+        const res = await api.post(`/like/${postId}`);
+        return res.data
+    } catch (error){
+        console.error(error);
+        throw error;
+    }
+}
