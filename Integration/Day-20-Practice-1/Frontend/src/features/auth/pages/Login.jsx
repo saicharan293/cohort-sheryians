@@ -26,7 +26,7 @@ const Login = () => {
         try {
             const res = await handleLogin(username, password);
             console.log(res);
-            navigate('/');
+            navigate('/feed');
         } catch (error) {
             console.error('Login failed: ',error);
         }

@@ -86,8 +86,36 @@ const likePost = async(req, res) => {
     res.status(201).json({message: "You liked the post."});
 }
 
+const getFeed = async(req, res) => {
+    const userId = req.user.id
+    const allPosts = await Promise.all(
+        (await postModel.find()
+            .populate("user", "-password")
+            .lean()
+        ).map(async(post) => {
+            const isLiked = await likeModel.findOne({
+                user: userId,
+                post: post._id
+            });
+
+            post.isLiked = Boolean (isLiked);
+            return post;
+        })
+    );
+
+    if(allPosts.length == 0) return res.status(400).json({
+        message: "No posts found."
+    });
+
+    res.status(200).json({
+        message: "Posts fetched successfully.",
+        data: allPosts
+    })
+}
+
 module.exports = {
     createPost,
     getAllPosts,
-    likePost
+    likePost,
+    getFeed
 }
