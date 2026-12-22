@@ -19,7 +19,19 @@ main form {
 main form input {
   border: none;
   outline: none;
-  padding-inline: 1rem;
+  padding-inline: 1.5rem;
   padding-block: 0.5rem;
   border-radius: 1rem;
+  width: 100%;
+}
+main form .input-field {
+  width: 100%;
+  position: relative;
+}
+main form .input-field span {
+  position: absolute;
+  right: 10px;
+  color: black;
+  top: 2px;
+  cursor: pointer;
 }/*# sourceMappingURL=form.css.map */

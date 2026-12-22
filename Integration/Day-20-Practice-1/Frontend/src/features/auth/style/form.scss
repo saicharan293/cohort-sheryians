@@ -23,9 +23,25 @@ main{
         input{
             border: none;
             outline: none;
-            padding-inline: 1rem;
+            padding-inline: 1.5rem;
             padding-block: .5rem;
             border-radius: 1rem;
+            width: 100%;
+        }
+
+        .input-field{
+            width: 100%;
+            position: relative;
+            // padding-right: 40px;
+
+            span{
+                position: absolute;
+                right: 10px;
+                color: black;
+                top: 2px;
+                cursor: pointer;
+            }
+            
         }
     }
 }
