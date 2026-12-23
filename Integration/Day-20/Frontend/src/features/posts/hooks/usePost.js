@@ -1,6 +1,7 @@
-import { useContext } from "react"
+import { useContext, useEffect } from "react"
 import { PostContext } from '../post.context'
-import  { getFeed } from '../services/post.api'
+import  { createPostApi, getFeed } from '../services/post.api'
+
 export const usePost = () => {
 
     const context = useContext(PostContext);
@@ -21,5 +22,19 @@ export const usePost = () => {
         }
     }
 
-    return { loading, feed, post, handlGetFeed}
+    const handleCreatePost = async(imageFile, caption) => {
+        try {
+            setLoading(true);
+            const res = await createPostApi(imageFile, caption);
+            setFeed([res.data, ...feed]);
+            setLoading(false);
+        } catch (error) {
+            console.error(error);
+        }
+        finally{
+            setLoading(false);
+        }
+    }
+
+    return { loading, feed, post, handlGetFeed, handleCreatePost}
 }

@@ -50,7 +50,7 @@ const createPost = async(req, res) => {
 
 const getFeed = async(req, res) => {
     const user = req.user;
-    const allPosts = await Promise.all((await postModel.find().populate("user").lean())
+    const allPosts = await Promise.all((await postModel.find().sort({ _id: -1}).populate("user").lean())
         .map(async(post) => {
             const isLiked = await likeModel.findOne({
                 user: user.id,
