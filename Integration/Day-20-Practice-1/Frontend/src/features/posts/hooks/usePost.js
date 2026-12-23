@@ -1,12 +1,11 @@
 import { useContext } from "react"
 import { PostContext } from "../post.context"
 import { getFeedApi, likeApi, unlikeApi } from "../services/post.api";
-
+import { createPostApi } from "../../../../../../Day-20/Frontend/src/features/posts/services/post.api";
 
 export const usePost = () =>{
     const context = useContext(PostContext);
     const { setFeed, setLoading , loading, feed, post } = context;
-
     const handleFeed = async() => {
         setLoading(true);
         try {
@@ -50,5 +49,18 @@ export const usePost = () =>{
         }
     }
 
-    return { handleFeed, loading, post, feed, handleLike, handleUnlike}
+    const handleCreatePost = async(caption, imageFile) => {
+        setLoading(true);
+        try {
+            await createPostApi(caption, imageFile);
+            setLoading(false);
+        } catch (error) {
+            console.error(error);
+        }
+        finally{
+            setLoading(false);
+        }
+    }
+
+    return { handleFeed, loading, post, feed, handleLike, handleUnlike, handleCreatePost}
 }

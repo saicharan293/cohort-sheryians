@@ -10,7 +10,7 @@ export async function getFeed(){
     return response.data;
 };
 
-export async function createPostApi(imageFile, caption){
+export async function createPostApi(caption, imageFile){
 
     const formData = new FormData();
     formData.append('image', imageFile);

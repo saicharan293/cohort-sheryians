@@ -10,7 +10,11 @@
     max-width: 550px;
     @include display(1.5rem);
     padding: 1rem;
-    
+    nav{
+        @include display(1rem);
+        flex-direction: row;
+        justify-content: space-between;
+    }
     .post{
         width: 400px;
         height: 100%;
