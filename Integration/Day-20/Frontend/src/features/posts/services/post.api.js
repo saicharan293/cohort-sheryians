@@ -19,3 +19,13 @@ export async function createPostApi(imageFile, caption){
 
     return response.data;
 }
+
+export async function likePostApi(postId){
+    const response = await api.post(`/like/${postId}`);
+    return response.data;
+}
+
+export async function unLikePostApi(postId){
+    const response = await api.post(`/unlike/${postId}`);
+    return response.data;
+}

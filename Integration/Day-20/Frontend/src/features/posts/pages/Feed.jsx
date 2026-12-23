@@ -6,10 +6,10 @@ import Nav from '../../shared/components/Nav'
 
 const Feed = () => {
 
-  const { feed, handlGetFeed, loading } = usePost();
+  const { feed, handleGetFeed, loading, handleLikePost, handleUnlikePost } = usePost();
 
   useEffect(()=>{
-    handlGetFeed();
+    handleGetFeed();
   },[])
 
   if(loading || !feed){
@@ -26,7 +26,7 @@ const Feed = () => {
             <div className="posts">
                 {/* <Post /> */}
                 {feed.map(post => {
-                  return <Post user={post.user} post= {post}/>
+                  return <Post user={post.user} post= {post} loading = {loading} handleLikePost={handleLikePost} handleUnlikePost={handleUnlikePost}/>
                 })}
             </div>
         </div>
