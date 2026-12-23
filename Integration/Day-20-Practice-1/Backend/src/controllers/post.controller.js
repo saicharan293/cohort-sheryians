@@ -86,6 +86,25 @@ const likePost = async(req, res) => {
     res.status(201).json({message: "You liked the post."});
 }
 
+const unLikePost = async(req, res) => {
+    const postId = req.params.postId;
+    const userId = req.user.id;
+
+    const isLiked = await likeModel.findOne({
+        user: userId,
+        post: postId
+    });
+
+    if(!isLiked) return res.status(400).json({ message: "Post didn't exist."});
+
+    await likeModel.findOneAndDelete({
+        user: userId,
+        post: postId
+    });
+
+    res.status(200).json({ message: "You unliked the post successfully. "});
+}
+
 const getFeed = async(req, res) => {
     const userId = req.user.id
     const allPosts = await Promise.all(
@@ -117,5 +136,6 @@ module.exports = {
     createPost,
     getAllPosts,
     likePost,
-    getFeed
+    getFeed,
+    unLikePost
 }

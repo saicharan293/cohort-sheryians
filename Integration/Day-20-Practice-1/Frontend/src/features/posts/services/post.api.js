@@ -25,3 +25,13 @@ export const likeApi = async(postId) => {
         throw error;
     }
 }
+
+export const unlikeApi = async(postId) => {
+    try {
+        const res = await api.post('/unlike/'+postId);
+        return res.data
+    } catch (error) {
+        console.error(error);
+        throw error;
+    }
+}
