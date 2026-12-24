@@ -10,7 +10,9 @@ main{
     width: 100%;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
+
+    gap: 1rem;
 
     .form-container{
         @include flex-column(1rem);

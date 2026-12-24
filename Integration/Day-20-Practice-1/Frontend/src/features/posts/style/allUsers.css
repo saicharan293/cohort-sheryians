@@ -1,0 +1,37 @@
+.allusers-container {
+  height: 100vh;
+  display: grid;
+  grid-template-rows: 30%;
+  gap: 10px;
+  padding: 1rem;
+}
+.allusers-container .users-section {
+  padding: 1rem;
+  border-radius: 15px;
+  border: 2px dotted gray;
+  margin-bottom: 1rem;
+  height: 100%;
+}
+.allusers-container .users-section .user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block: 1rem;
+  padding: 2px;
+}
+.allusers-container .users-section .user .image-section {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.allusers-container .users-section .user .image-section img {
+  height: 100%;
+  width: 100%;
+}
+.allusers-container .users-section .user .user-action {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}/*# sourceMappingURL=allUsers.css.map */

@@ -1,4 +1,5 @@
 import axios from "axios";
+import { getAllFollowersApi } from "../../auth/services/auth.api";
 
 
 const api = new axios.create({
@@ -12,7 +13,7 @@ api.interceptors.response.use(
     },
 
     (error) => {
-        if(error?.response.status === 401){
+        if(error?.response?.status === 401){
             window.location.href = '/login';
         }
 

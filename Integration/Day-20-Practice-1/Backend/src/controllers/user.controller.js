@@ -67,8 +67,21 @@ const unfollowUser = async(req, res) => {
     })
 }
 
+const getAllFollowersOfTheUser = async(req, res) => {
+    const userId = req.user.id;
+    const allFollowers = await followModel.find({toWho: userId}).populate("follower", "username profileImageUrl");
+
+    if(allFollowers.length == 0) return res.status(400).json({message: "No followers exists for this user.", data: []});
+
+    res.status(200).json({
+        message: "Fetched all followers successfully.",
+        data: allFollowers
+    });
+}
+
 module.exports = {
     getAllUsers,
     followUser,
-    unfollowUser
+    unfollowUser,
+    getAllFollowersOfTheUser
 }

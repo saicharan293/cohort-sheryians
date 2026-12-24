@@ -8,9 +8,11 @@ export const PostContextProvider = ({children}) => {
     
     const [loading, setLoading] = useState(false);
     const [refresh, setRefresh] = useState(false);
+
+    const [followers, setFollowers] = useState(null);
     
     return(
-        <PostContext.Provider value={{ post, setPost, feed, setFeed, loading, setLoading, refresh, setRefresh }}>
+        <PostContext.Provider value={{ post, setPost, feed, setFeed, loading, setLoading, refresh, setRefresh, followers, setFollowers }}>
             {children}
         </PostContext.Provider>
     )

@@ -16,3 +16,13 @@ export const loginApi = async(username, password) => {
         throw error;
     }
 }
+
+export const getAllFollowersApi = async() => {
+    try {
+        const res = await api.get("/allfollowers");
+        return res.data;
+    } catch (error) {
+        console.error(error);
+        throw error;
+    }
+}

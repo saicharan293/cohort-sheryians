@@ -3,10 +3,12 @@ import '../style/Feed.scss'
 import Post from '../components/Post'
 import { usePost } from '../hooks/usePost'
 import Navbar from '../components/Navbar'
+import AllUsers from './AllUsers'
 
 const Feed = () => {
 
-    const { handleFeed, loading, feed, handleLike, handleUnlike } = usePost();
+    const { handleFeed, loading, feed, handleLike, handleUnlike, followers } = usePost();
+    console.log(followers);
 
     useEffect(()=>{
         handleFeed();
@@ -24,6 +26,7 @@ const Feed = () => {
 
     return (
         <main>
+            <AllUsers followers = {followers}/>
             <div className="post-container">
                 <Navbar />
                 {feed?.map((post, idx) => (
