@@ -1,8 +1,8 @@
 import React from 'react'
 import '../style/allUsers.scss'
 
-const AllUsers = ({followers}) => {
-    console.log(followers)
+const AllUsers = ({followers, others}) => {
+    console.log(others)
     return (
         <aside className='allusers-container'>
             <div className="followers users-section">
@@ -28,15 +28,17 @@ const AllUsers = ({followers}) => {
             </div>
             <div className="other-users users-section">
                 <h3>Other users</h3>
-                <div className="user">
-                    <div className="image-section">
-                        <img src="" alt="" />
+                {others?.map((user, idx) => {
+                    return <div className="user" key={idx}>
+                        <div className="image-section">
+                            <img src={user.profileImageUrl} alt="" />
+                        </div>
+                        <div className="user-action">
+                            <p>{user.username}</p>
+                            <button className='button primary-button'>Follow</button>
+                        </div>
                     </div>
-                    <div className="user-action">
-                        <p>Other user Name</p>
-                        <button className='button primary-button'>Follow</button>
-                    </div>
-                </div>
+                })}
             </div>
         </aside>
     )

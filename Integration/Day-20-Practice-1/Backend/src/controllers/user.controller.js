@@ -79,9 +79,40 @@ const getAllFollowersOfTheUser = async(req, res) => {
     });
 }
 
+const getOthers = async(req, res) => {
+    const userId = req.user.id;
+
+    const follows = await followModel.find({
+        $or:[
+            { follower: userId },
+            { toWho: userId }
+        ]
+    }).lean();
+
+    const connectedUserIds = follows.map(follow =>
+        follow.follower.toString() === userId
+            ? follow.toWho.toString()
+            : follow.follower.toString()
+    );
+
+    const others = await userModel.find({
+        _id:{
+            $nin: [userId, ...connectedUserIds]
+        }
+    })
+    .select("-password")
+    .lean();
+
+    return res.status(200).json({
+        success: true,
+        data: others
+    });
+}
+
 module.exports = {
     getAllUsers,
     followUser,
     unfollowUser,
-    getAllFollowersOfTheUser
+    getAllFollowersOfTheUser,
+    getOthers
 }

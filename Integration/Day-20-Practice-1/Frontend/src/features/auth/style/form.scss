@@ -10,18 +10,20 @@ main{
     width: 100%;
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    align-items: center;
 
     gap: 1rem;
 
     .form-container{
         @include flex-column(1rem);
         min-width: 350px;
+        height: 100%;
+        align-items: center;
     }
 
     form{
         @include flex-column(1rem);
-
+        
         input{
             border: none;
             outline: none;
