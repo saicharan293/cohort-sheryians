@@ -7,13 +7,14 @@ import AllUsers from './AllUsers'
 
 const Feed = () => {
 
-    const { handleFeed, loading, feed, handleLike, handleUnlike, followers, handleGetFollowers, others, handleOthers, handleFollow } = usePost();
-    console.log(others);
+    const { handleFeed, loading, feed, handleLike, handleUnlike, followers, handleGetFollowers, others, handleOthers, handleFollow, handleFollowing, following } = usePost();
+    // console.log(others);
 
     useEffect(()=>{
         handleFeed();
         handleGetFollowers();
         handleOthers();
+        handleFollowing();
     },[]);
 
     
@@ -28,7 +29,7 @@ const Feed = () => {
 
     return (
         <main className='feed-container'>
-            <AllUsers followers = {followers} others = {others} handleFollow={handleFollow}/>
+            <AllUsers followers = {followers} others = {others} following={following} />
             <div className="post-container">
                 <Navbar />
                 {feed?.map((post, idx) => (

@@ -57,7 +57,7 @@ export const getAllFollowersApi = async() => {
 export const getOthersApi = async() => {
     try {
         const res = await api.get("/users/getOthers");
-        console.log(res);
+        // console.log(res);
         return res.data;
     } catch (error) {
         console.error(error);
@@ -71,5 +71,14 @@ export const followApi = async(toWhoId) =>{
         return res.data;
     } catch (error) {
         console.error(error);
+    }
+}
+
+export const followingApi = async() => {
+    try {
+        const res = await api.get("/users/following");
+        return res.data;
+    } catch (error) {
+        console.error(error)
     }
 }

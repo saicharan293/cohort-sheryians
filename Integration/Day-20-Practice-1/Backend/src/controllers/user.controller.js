@@ -109,10 +109,27 @@ const getOthers = async(req, res) => {
     });
 }
 
+const getFollowing = async(req, res) => {
+    const userId = req.user.id;
+
+    const following = await followModel.find({
+        toWho: userId
+    }).populate("toWho", "username profileImageUrl");
+
+    if(following.length == 0) return res.status(200).json({ message: "No following exists for this user"});
+
+    res.status(200).json({
+        message : "Following data fetched successfully.",
+        data: following
+    });
+
+}
+
 module.exports = {
     getAllUsers,
     followUser,
     unfollowUser,
     getAllFollowersOfTheUser,
+    getFollowing,
     getOthers
 }

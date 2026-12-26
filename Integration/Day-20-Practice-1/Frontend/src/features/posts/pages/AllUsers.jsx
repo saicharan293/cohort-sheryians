@@ -1,8 +1,8 @@
 import React from 'react'
 import '../style/allUsers.scss'
 
-const AllUsers = ({followers, others, handleFollow}) => {
-    console.log(others)
+const AllUsers = ({followers, others, handleFollow, following}) => {
+    // console.log(following)
     return (
         <aside className='allusers-container'>
             <div className="followers users-section">
@@ -18,12 +18,14 @@ const AllUsers = ({followers, others, handleFollow}) => {
             </div>
             <div className="following users-section">
                 <h3>You are following</h3>
-                <div className="user">
-                    <div className="image-section">
-                        <img src="" alt="" />
+                {following?.map((user) => (
+                    <div className="user" key={user._id}>
+                        <div className="image-section">
+                            <img src={user.toWho.profileImageUrl} alt={user.toWho.username} />
+                        </div>
+                        <p>{user.toWho.username}</p>
                     </div>
-                    <p>Following Name</p>
-                </div>
+                ))}
 
             </div>
             <div className="other-users users-section">
