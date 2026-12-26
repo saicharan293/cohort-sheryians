@@ -1,7 +1,7 @@
 import React from 'react'
 import '../style/allUsers.scss'
 
-const AllUsers = ({followers, others}) => {
+const AllUsers = ({followers, others, handleFollow}) => {
     console.log(others)
     return (
         <aside className='allusers-container'>
@@ -35,7 +35,7 @@ const AllUsers = ({followers, others}) => {
                         </div>
                         <div className="user-action">
                             <p>{user.username}</p>
-                            <button className='button primary-button'>Follow</button>
+                            <button className='button primary-button' onClick={()=>handleFollow(user._id)}>Follow</button>
                         </div>
                     </div>
                 })}

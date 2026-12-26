@@ -2,7 +2,7 @@ import { useContext } from "react"
 import { PostContext } from "../post.context"
 import { getFeedApi, likeApi, unlikeApi } from "../services/post.api";
 import { createPostApi } from "../../../../../../Day-20/Frontend/src/features/posts/services/post.api";
-import { getAllFollowersApi, getOthersApi } from "../../auth/services/auth.api";
+import { followApi, getAllFollowersApi, getOthersApi } from "../../auth/services/auth.api";
 
 export const usePost = () =>{
     const context = useContext(PostContext);
@@ -84,7 +84,7 @@ export const usePost = () =>{
         try {
             setLoading(true);
             const res = await getOthersApi();
-            console.log(res.data);
+            // console.log(res.data);
             setOthers(res.data);
             setLoading(false);
         } catch (error) {
@@ -95,5 +95,20 @@ export const usePost = () =>{
         }
     }
 
-    return { handleFeed, loading, post, feed, handleLike, handleUnlike, handleCreatePost, handleGetFollowers, followers, others, handleOthers}
+    const handleFollow = async(toWhoId) => {
+        try {
+            setLoading(true);
+            const res = await followApi(toWhoId);
+            // return res.data;
+            console.log(res);
+            setLoading(false);
+        } catch (error) {
+            console.error(error);
+            throw error;
+        } finally{
+            setLoading(false);
+        }
+    }
+
+    return { handleFeed, loading, post, feed, handleLike, handleUnlike, handleCreatePost, handleGetFollowers, followers, others, handleOthers, handleFollow}
 }
